@@ -66,7 +66,13 @@ Passando il mouse sui nomi, il Playground mostra:
 - `const titolo: "Pane"`
 - `let quantita: number`
 
+![Tipo di titolo dichiarato con const: "Pane"](immagini/tipo-di-titolo-costante.png)
+
+![Tipo di quantita dichiarata con let: number](immagini/tipo-di-quantita-let.png)
+
 Sulla riga 3 compare l'errore: `Type 'string' is not assignable to type 'number'.` È un messaggio diverso da quello della lezione 1 (`Argument of type …`), perché qui assegno un valore a una variabile invece di passare un argomento a una funzione.
+
+![Errore di assegnazione: stringa assegnata a una variabile number](immagini/errore-assegnazione-stringa-a-numero.png)
 
 Per far sparire l'errore ho cambiato solo la riga 3:
 
@@ -76,7 +82,7 @@ quantita = 5;
 
 ## Cosa ho capito
 
-con const il valore non può cambiare, quindi TypeScript sa che l'unico valore possibile è "Pane" e usa quel tipo preciso. Con let il valore può cambiare, quindi TypeScript tiene il tipo più generale, number. Per questo quantita = "tre" dà errore: la variabile è stata dedotta come number quando le ho assegnato 3.
+Con `const` il valore non può cambiare, quindi TypeScript sa che l'unico valore possibile è `"Pane"` e usa quel tipo preciso. Con `let` il valore può cambiare, quindi TypeScript tiene il tipo più generale, `number`. Per questo `quantita = "tre"` dà errore: la variabile è stata dedotta come `number` quando le ho assegnato `3`.
 
 ## Fonti
 

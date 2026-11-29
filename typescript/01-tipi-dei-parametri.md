@@ -61,15 +61,19 @@ console.log(somma(2, 4));
 
 Il Playground ha segnalato due errori, uno su `a` e uno su `b`: `Parameter 'a' implicitly has an 'any' type.` (codice 7006) e lo stesso per `b`.
 
+![Errore 7006 sui parametri senza tipo](immagini/errore-7006-parametri-senza-tipo.png)
+
 Codice dopo la correzione, con un tipo su ogni parametro. Le sottolineature sono sparite e il pannello degli errori era vuoto:
 
 ```ts
-const somma = (a : number, b : number) => {
+const somma = (a: number, b: number) => {
   return a + b;
 };
 
 console.log(somma(2, 4));
 ```
+
+![Parametri con tipo, nessun errore](immagini/parametri-con-tipo-nessun-errore.png)
 
 Poi ho cambiato la chiamata passando un testo al posto del primo numero:
 
@@ -79,17 +83,19 @@ console.log(somma("due", 4));
 
 L'errore è comparso sulla riga della chiamata: `Argument of type 'string' is not assignable to parameter of type 'number'.` Con i tipi sui parametri l'errore non è più sulla riga della funzione ma sulla chiamata sbagliata. Poi ho rimesso `2`.
 
+![Errore con l'argomento di tipo stringa](immagini/errore-argomento-stringa.png)
+
 ## Cosa ho capito
 
 - Il messaggio diceva che i parametri `a` e `b` avevano "implicitamente" tipo `any`
   (errore 7006): non avevo scritto nessun tipo e TypeScript non poteva dedurlo.
-- Ho scritto `a : number` e `b : number` dopo il nome dei parametri e le sottolineature
+- Ho scritto `a: number` e `b: number` dopo il nome dei parametri e le sottolineature
   sono sparite. Poi ho cambiato la chiamata in `somma("due", 4)` e l'errore è comparso
   su quella riga: `Argument of type 'string' is not assignable to parameter of type 'number'.`
   Con i tipi sui parametri, l'errore non è più sulla riga della funzione ma sulla
   chiamata sbagliata.
 - Non mi è chiaro: quando TypeScript riesce a dedurre il tipo da solo e non serve
-  scriverlo (il messaggio dice "non riesce a dedurlo dal contesto").
+  scriverlo.
 
 ## Fonti
 
