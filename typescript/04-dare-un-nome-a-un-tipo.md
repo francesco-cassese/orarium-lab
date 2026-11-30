@@ -80,6 +80,8 @@ console.log(descrivi({ nome: "Pane", prezzo: 10 }));
 console.log(aggiungiIva({ nome: "Pane", prezzo: 10 }));
 ```
 
+![Nessun errore con il tipo Prodotto](immagini/tipo-con-nome-nessun-errore.png)
+
 Poi ho tolto `prezzo` dall'oggetto passato nell'ultima riga:
 
 ```ts
@@ -92,6 +94,8 @@ L'errore è quello della lezione 3, ma con il nome del tipo al posto del tipo sc
 Argument of type '{ nome: string; }' is not assignable to parameter of type 'Prodotto'.
   Property 'prezzo' is missing in type '{ nome: string; }' but required in type 'Prodotto'.
 ```
+
+![Errore: il messaggio mostra il nome Prodotto invece del tipo scritto per esteso](immagini/errore-con-nome-del-tipo.png)
 
 ## Cosa ho capito
 
