@@ -1,0 +1,22 @@
+# TypeScript
+
+Esercizi su TypeScript, dal più semplice all'avanzato.
+
+## Cosa voglio capire
+
+- Cos'è TypeScript rispetto a JavaScript e cosa fa il controllo dei tipi prima che il programma giri.
+- Come si scrivono i tipi dei parametri e degli oggetti, e come si dà loro un nome con `type` e `interface`.
+- Quando TypeScript riesce a dedurre il tipo da solo e quando serve scriverlo.
+
+## Perché mi serve
+
+- **Per Orarium:** il progetto è scritto in JavaScript e descrive i tipi nei commenti JSDoc. La migrazione a TypeScript è già decisa (D-006), prima del Livello 2. Voglio capire cosa cambia prima di farla.
+- **Per il lavoro:** TypeScript segnala molti errori prima che il codice giri. Mi serve per leggere e scrivere codice tipato in qualsiasi progetto, non solo in Orarium.
+
+## Indice delle lezioni
+
+- [x] [01 - I tipi dei parametri](01-tipi-dei-parametri.md)
+- [x] [02 - Il tipo che TypeScript ricava da solo](02-tipo-ricavato-da-solo.md)
+- [x] [03 - Il tipo di un oggetto](03-tipo-di-un-oggetto.md)
+- [x] [04 - Dare un nome a un tipo](04-dare-un-nome-a-un-tipo.md)
+- [x] [05 - interface](05-interface.md)
