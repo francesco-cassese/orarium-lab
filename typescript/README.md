@@ -21,3 +21,4 @@ Esercizi su TypeScript, dal più semplice all'avanzato.
 - [x] [04 - Dare un nome a un tipo](04-dare-un-nome-a-un-tipo.md)
 - [x] [05 - interface](05-interface.md)
 - [x] [06 - Proprietà opzionali](06-proprieta-opzionali.md)
+- [x] [07 - Tipo di un array](07-tipo-di-un-array.md)
