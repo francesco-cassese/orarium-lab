@@ -55,6 +55,8 @@ Argument of type '{ nome: string; }' is not assignable to parameter of type '{ n
   Property 'prezzo' is missing in type '{ nome: string; }' but required in type '{ nome: string; prezzo: number; }'.
 ```
 
+![Errore: manca la proprietà prezzo nell'oggetto passato a descrivi](immagini/errore-proprieta-mancante.png)
+
 Non manca un parametro: la funzione ne ha uno solo, `prodotto`. Manca una proprietà dell'oggetto passato, `prezzo`.
 
 Per far sparire l'errore ho cambiato solo la riga 5, aggiungendo la proprietà mancante con un numero:
@@ -70,6 +72,8 @@ console.log(descrivi({ nome: "Pane", prezzo: "10" }));
 ```
 
 La sottolineatura è comparsa sotto `prezzo` e il messaggio è `Type 'string' is not assignable to type 'number'.` È lo stesso messaggio della lezione 2, ma qui riguarda una proprietà dentro l'oggetto.
+
+![Errore: prezzo passato come testo invece che come numero](immagini/errore-prezzo-come-testo.png)
 
 ## Cosa ho capito
 
