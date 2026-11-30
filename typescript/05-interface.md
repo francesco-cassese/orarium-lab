@@ -117,6 +117,8 @@ const descrivi = (p: Prodotto) => {
 
 Le sottolineature sono comparse sotto tutti e due i `Prodotto`, con un messaggio sul nome duplicato (`Duplicate identifier 'Prodotto'.`).
 
+![Errore: due type con lo stesso nome Prodotto, sottolineati entrambi](immagini/errore-nome-duplicato-con-type.png)
+
 ### Lo stesso nome due volte con `interface`
 
 Ho trasformato tutte e due le dichiarazioni in `interface` e ho aggiunto una variabile di tipo `Prodotto` con solo `nome` e `prezzo`:
@@ -143,6 +145,8 @@ Il messaggio sul nome duplicato non è comparso. È comparso un altro errore:
 ```
 Property 'scadenza' is missing in type '{ nome: string; prezzo: number; }' but required in type 'Prodotto'.
 ```
+
+![Errore: con interface manca scadenza nell'oggetto passato come Prodotto](immagini/errore-scadenza-con-interface.png)
 
 Quindi le due dichiarazioni sono state unite in un tipo solo, con `nome`, `prezzo` e `scadenza`.
 
