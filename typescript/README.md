@@ -23,3 +23,4 @@ Esercizi su TypeScript, dal più semplice all'avanzato.
 - [x] [05 - interface](05-interface.md)
 - [x] [06 - Proprietà opzionali](06-proprieta-opzionali.md)
 - [x] [07 - Tipo di un array](07-tipo-di-un-array.md)
+- [x] [08 - Il tipo restituito da una funzione](08-tipo-restituito.md)
