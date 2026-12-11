@@ -16,6 +16,7 @@ Esercizi su TypeScript, dal più semplice all'avanzato.
 - Come TypeScript tratta `null` e `undefined` con `strictNullChecks`.
 - Cosa fa l'opzione `strict` nel tsconfig.
 - Come si migra un piccolo file da JavaScript a TypeScript.
+- Cosa sono i generics e come si scrive una funzione con una variabile di tipo.
 
 ## Perché mi serve
 
