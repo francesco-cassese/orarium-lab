@@ -38,3 +38,4 @@ Esercizi su TypeScript, dal più semplice all'avanzato.
 - [x] [12 - null e undefined con strictNullChecks](12-null-e-undefined.md)
 - [x] [13 - strict nel tsconfig](13-strict-nel-tsconfig.md)
 - [x] [14 - Migrare un piccolo file da JavaScript](14-migrare-un-file.md)
+- [x] [15 - I generics](15-generics.md)
