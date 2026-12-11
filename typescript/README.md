@@ -36,3 +36,4 @@ Esercizi su TypeScript, dal più semplice all'avanzato.
 - [x] [11 - Restringere un'unione con typeof](11-restringere-un-unione.md)
 - [x] [12 - null e undefined con strictNullChecks](12-null-e-undefined.md)
 - [x] [13 - strict nel tsconfig](13-strict-nel-tsconfig.md)
+- [x] [14 - Migrare un piccolo file da JavaScript](14-migrare-un-file.md)
