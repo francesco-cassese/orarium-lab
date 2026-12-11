@@ -7,7 +7,14 @@ Esercizi su TypeScript, dal più semplice all'avanzato.
 - Cos'è TypeScript rispetto a JavaScript e cosa fa il controllo dei tipi prima che il programma giri.
 - Come si scrivono i tipi dei parametri e degli oggetti, e come si dà loro un nome con `type` e `interface`.
 - Quando TypeScript riesce a dedurre il tipo da solo e quando serve scriverlo.
-- Cosa vuol dire che una proprietà è opzionale e perché TypeScript chiede di controllare `undefined`, e come si scrive il tipo di un array, cosa cambia scrivendo il tipo restituito di una funzione e come si scrive un tipo che accetta più tipi, e come un tipo può essere un valore preciso, e come restringere un'unione con `typeof`, e come TypeScript tratta `null` e `undefined` con `strictNullChecks`, e cosa fa l'opzione `strict` nel tsconfig.
+- Cosa vuol dire che una proprietà è opzionale e perché TypeScript chiede di controllare `undefined`.
+- Come si scrive il tipo di un array.
+- Cosa cambia scrivendo il tipo restituito di una funzione.
+- Come si scrive un tipo che accetta più tipi.
+- Come un tipo può essere un valore preciso.
+- Come restringere un'unione con `typeof`.
+- Come TypeScript tratta `null` e `undefined` con `strictNullChecks`.
+- Cosa fa l'opzione `strict` nel tsconfig.
 
 ## Perché mi serve
 
