@@ -27,3 +27,4 @@ Esercizi su TypeScript, dal più semplice all'avanzato.
 - [x] [09 - I tipi unione](09-tipi-unione.md)
 - [x] [10 - I tipi letterali](10-tipi-letterali.md)
 - [x] [11 - Restringere un'unione con typeof](11-restringere-un-unione.md)
+- [x] [12 - null e undefined con strictNullChecks](12-null-e-undefined.md)
