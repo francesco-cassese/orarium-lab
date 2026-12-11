@@ -26,3 +26,4 @@ Esercizi su TypeScript, dal più semplice all'avanzato.
 - [x] [08 - Il tipo restituito da una funzione](08-tipo-restituito.md)
 - [x] [09 - I tipi unione](09-tipi-unione.md)
 - [x] [10 - I tipi letterali](10-tipi-letterali.md)
+- [x] [11 - Restringere un'unione con typeof](11-restringere-un-unione.md)
