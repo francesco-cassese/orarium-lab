@@ -15,6 +15,7 @@ Esercizi su TypeScript, dal più semplice all'avanzato.
 - Come restringere un'unione con `typeof`.
 - Come TypeScript tratta `null` e `undefined` con `strictNullChecks`.
 - Cosa fa l'opzione `strict` nel tsconfig.
+- Come si migra un piccolo file da JavaScript a TypeScript.
 
 ## Perché mi serve
 
