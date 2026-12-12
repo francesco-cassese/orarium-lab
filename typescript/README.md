@@ -19,6 +19,7 @@ Esercizi su TypeScript, dal più semplice all'avanzato.
 - Cosa sono i generics e come si scrive una funzione con una variabile di tipo.
 - Come si tipano le props di un componente React e `useState`.
 - Cosa fa un'asserzione di tipo (`as`) e cosa non controlla.
+- Cosa vuol dire `unknown` e in cosa è diverso da `any`.
 
 ## Perché mi serve
 
