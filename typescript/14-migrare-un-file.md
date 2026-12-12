@@ -5,33 +5,66 @@
 
 ## Teoria
 
+### L'idea in due righe
+
+Migrare un file da JavaScript a TypeScript comincia rinominandolo. Dopo la rinomina TypeScript può segnalare degli errori: la pagina dice di esaminarli uno per uno, e di decidere quanto essere severi.
+
 ### Rinominare il file
 
-> "At this point, you’re probably ready to start using TypeScript files. The first step is to rename one of your .js files to .ts. If your file uses JSX, you’ll need to rename it to .tsx."
-
-Traduzione: «A questo punto probabilmente sei pronto a cominciare a usare file TypeScript. Il primo passo è rinominare uno dei tuoi file .js in .ts. Se il file usa JSX, bisogna rinominarlo in .tsx.»
+Il primo passo è rinominare uno dei file `.js` in `.ts`. Se il file usa JSX, bisogna rinominarlo in `.tsx`.
 
 ### Gli errori dopo la rinomina
 
-> "Of course, that might not feel right. If you open that file in an editor with TypeScript support (or if you run tsc --pretty), you might see red squiggles on certain lines. You should think of these the same way you’d think of red squiggles in an editor like Microsoft Word. TypeScript will still translate your code, just like Word will still let you print your documents."
-
-Traduzione: «Certo, potrebbe non sembrare giusto. Se apri quel file in un editor con supporto per TypeScript (o se esegui tsc --pretty), potresti vedere sottolineature rosse su certe righe. Va pensato come alle sottolineature rosse di un editor come Microsoft Word. TypeScript tradurrà comunque il tuo codice, proprio come Word ti lascia comunque stampare i documenti.»
+Aprendo il file in un editor con il supporto per TypeScript, o eseguendo `tsc --pretty`, si possono vedere sottolineature rosse su certe righe. La pagina dice di pensarle come le sottolineature rosse di un editor come Microsoft Word: TypeScript traduce comunque il codice, proprio come Word lascia comunque stampare i documenti.
 
 ### La manopola della severità
 
-> "If that sounds too lax for you, you can tighten that behavior up. If, for instance, you don’t want TypeScript to compile to JavaScript in the face of errors, you can use the noEmitOnError option. In that sense, TypeScript has a dial on its strictness, and you can turn that knob up as high as you want."
+Se questo comportamento sembra troppo permissivo, si può irrigidire. La pagina dice che TypeScript ha «una manopola per la severità», che si può alzare quanto si vuole. Due esempi della pagina:
 
-Traduzione: «Se ti sembra troppo permissivo, puoi irrigidire quel comportamento. Se, per esempio, non vuoi che TypeScript compili in JavaScript in presenza di errori, puoi usare l'opzione noEmitOnError. In questo senso TypeScript ha una manopola per la severità, e puoi alzarla quanto vuoi.»
-
-> "If you plan on using the stricter settings that are available, it’s best to turn them on now (see Getting Stricter Checks below). For instance, if you never want TypeScript to silently infer any for a type without you explicitly saying so, you can use noImplicitAny before you start modifying your files. While it might feel somewhat overwhelming, the long-term gains become apparent much more quickly."
-
-Traduzione: «Se pensi di usare le impostazioni più severe disponibili, conviene attivarle subito (vedi Getting Stricter Checks più sotto). Per esempio, se non vuoi mai che TypeScript ricavi in silenzio any per un tipo senza che tu lo dica esplicitamente, puoi usare noImplicitAny prima di cominciare a modificare i file. Può sembrare un po' schiacciante, ma i vantaggi a lungo termine si vedono molto più in fretta.»
+- `noEmitOnError`: serve a non far compilare TypeScript in JavaScript quando ci sono errori.
+- `noImplicitAny`: serve a non far ricavare in silenzio `any` per un tipo senza che lo si dica esplicitamente. Secondo la pagina conviene attivarlo prima di cominciare a modificare i file.
 
 ### Eliminare gli errori
 
-> "Like we mentioned, it’s not unexpected to get error messages after conversion. The important thing is to actually go one by one through these and decide how to deal with the errors. Often these will be legitimate bugs, but sometimes you’ll have to explain what you’re trying to do a little better to TypeScript."
+Dopo la conversione è normale ricevere messaggi di errore. La cosa importante, dice la pagina, è esaminarli uno per uno e decidere come gestirli. Spesso saranno bug veri, ma a volte bisogna spiegare a TypeScript un po' meglio cosa si sta cercando di fare.
 
-Traduzione: «Come dicevamo, non è inatteso ricevere messaggi di errore dopo la conversione. La cosa importante è esaminarli uno per uno e decidere come gestirli. Spesso saranno bug veri, ma a volte dovrai spiegare a TypeScript un po' meglio cosa stai cercando di fare.»
+### In breve
+
+| Cosa | Come, secondo la pagina |
+|---|---|
+| Primo passo | rinominare `.js` in `.ts` (`.tsx` se il file usa JSX) |
+| Errori dopo la rinomina | sottolineature rosse, ma TypeScript traduce comunque il codice |
+| Essere più severi | `noEmitOnError`, `noImplicitAny` |
+| Cosa fare con gli errori | esaminarli uno per uno |
+| Nell'esercizio | passo 1: errore `TS7006` sul parametro `unit`; passo 2: con `: string` nessun errore |
+
+## Dalla documentazione (parole originali)
+
+Le frasi della pagina [Migrating from JavaScript](https://www.typescriptlang.org/docs/handbook/migrating-from-javascript.html), con la traduzione sotto ognuna.
+
+### Moving to TypeScript Files
+
+- "At this point, you’re probably ready to start using TypeScript files. The first step is to rename one of your .js files to .ts. If your file uses JSX, you’ll need to rename it to .tsx."
+
+  Traduzione: «A questo punto probabilmente sei pronto a cominciare a usare file TypeScript. Il primo passo è rinominare uno dei tuoi file .js in .ts. Se il file usa JSX, bisogna rinominarlo in .tsx.»
+
+- "Of course, that might not feel right. If you open that file in an editor with TypeScript support (or if you run tsc --pretty), you might see red squiggles on certain lines. You should think of these the same way you’d think of red squiggles in an editor like Microsoft Word. TypeScript will still translate your code, just like Word will still let you print your documents."
+
+  Traduzione: «Certo, potrebbe non sembrare giusto. Se apri quel file in un editor con supporto per TypeScript (o se esegui tsc --pretty), potresti vedere sottolineature rosse su certe righe. Va pensato come alle sottolineature rosse di un editor come Microsoft Word. TypeScript tradurrà comunque il tuo codice, proprio come Word ti lascia comunque stampare i documenti.»
+
+- "If that sounds too lax for you, you can tighten that behavior up. If, for instance, you don’t want TypeScript to compile to JavaScript in the face of errors, you can use the noEmitOnError option. In that sense, TypeScript has a dial on its strictness, and you can turn that knob up as high as you want."
+
+  Traduzione: «Se ti sembra troppo permissivo, puoi irrigidire quel comportamento. Se, per esempio, non vuoi che TypeScript compili in JavaScript in presenza di errori, puoi usare l'opzione noEmitOnError. In questo senso TypeScript ha una manopola per la severità, e puoi alzarla quanto vuoi.»
+
+- "If you plan on using the stricter settings that are available, it’s best to turn them on now (see Getting Stricter Checks below). For instance, if you never want TypeScript to silently infer any for a type without you explicitly saying so, you can use noImplicitAny before you start modifying your files. While it might feel somewhat overwhelming, the long-term gains become apparent much more quickly."
+
+  Traduzione: «Se pensi di usare le impostazioni più severe disponibili, conviene attivarle subito (vedi Getting Stricter Checks più sotto). Per esempio, se non vuoi mai che TypeScript ricavi in silenzio any per un tipo senza che tu lo dica esplicitamente, puoi usare noImplicitAny prima di cominciare a modificare i file. Può sembrare un po' schiacciante, ma i vantaggi a lungo termine si vedono molto più in fretta.»
+
+### Weeding out Errors
+
+- "Like we mentioned, it’s not unexpected to get error messages after conversion. The important thing is to actually go one by one through these and decide how to deal with the errors. Often these will be legitimate bugs, but sometimes you’ll have to explain what you’re trying to do a little better to TypeScript."
+
+  Traduzione: «Come dicevamo, non è inatteso ricevere messaggi di errore dopo la conversione. La cosa importante è esaminarli uno per uno e decidere come gestirli. Spesso saranno bug veri, ma a volte dovrai spiegare a TypeScript un po' meglio cosa stai cercando di fare.»
 
 ## Il mio esercizio
 
