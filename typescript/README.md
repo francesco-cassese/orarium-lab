@@ -18,6 +18,7 @@ Esercizi su TypeScript, dal più semplice all'avanzato.
 - Come si migra un piccolo file da JavaScript a TypeScript.
 - Cosa sono i generics e come si scrive una funzione con una variabile di tipo.
 - Come si tipano le props di un componente React e `useState`.
+- Cosa fa un'asserzione di tipo (`as`) e cosa non controlla.
 
 ## Perché mi serve
 
