@@ -5,11 +5,11 @@
 
 ## Teoria
 
+### L'idea in due righe
+
+Oltre ai tipi generali come `string` e `number`, un tipo può essere un valore preciso, per esempio la stringa `"left"`: la pagina li chiama tipi letterali. Messi insieme con `|`, i valori precisi permettono di dire che una funzione accetta solo un certo insieme di valori noti.
+
 ### Un tipo può essere un valore preciso
-
-> "In addition to the general types `string` and `number`, we can refer to specific strings and numbers in type positions."
-
-Traduzione: «Oltre ai tipi generali `string` e `number`, possiamo indicare stringhe e numeri precisi nelle posizioni dei tipi.»
 
 La pagina confronta `let` e `const`:
 
@@ -25,9 +25,7 @@ Il tipo che mostra la pagina:
 let changingString: string
 ```
 
-> "Because `changingString` can represent any possible string, that is how TypeScript describes it in the type system"
-
-Traduzione: «Poiché `changingString` può rappresentare qualsiasi stringa possibile, è così che TypeScript la descrive nel sistema dei tipi.»
+Una variabile dichiarata con `let` può cambiare valore, quindi può rappresentare qualsiasi stringa: il suo tipo è il generale `string`.
 
 ```ts
 const constantString = "Hello World";
@@ -40,19 +38,11 @@ Il tipo che mostra la pagina:
 const constantString: "Hello World"
 ```
 
-> "Because `constantString` can only represent 1 possible string, it has a literal type representation"
-
-Traduzione: «Poiché `constantString` può rappresentare una sola stringa possibile, ha una rappresentazione di tipo letterale.»
+Una `const` può rappresentare una sola stringa, quindi il suo tipo è quella stringa precisa: `"Hello World"`.
 
 ### Combinare i valori precisi con `|`
 
-> "By themselves, literal types aren't very valuable:"
-
-Traduzione: «Da soli, i tipi letterali non hanno molto valore:»
-
-> "But by combining literals into unions, you can express a much more useful concept - for example, functions that only accept a certain set of known values:"
-
-Traduzione: «Ma combinando i valori letterali in unioni, puoi esprimere un concetto molto più utile, per esempio funzioni che accettano solo un certo insieme di valori noti:»
+Da soli, i tipi letterali non hanno molto valore. Combinati in un'unione servono a esprimere funzioni che accettano solo un certo insieme di valori noti. Esempio della pagina:
 
 ```ts
 function printText(s: string, alignment: "left" | "right" | "center") {
@@ -68,15 +58,50 @@ Per l'ultima chiamata la pagina mostra questo messaggio:
 Argument of type '"centre"' is not assignable to parameter of type '"left" | "right" | "center"'.
 ```
 
-### Altre cose che dice la pagina
+Qui `"centre"` non è nell'elenco dei valori ammessi, quindi la chiamata dà errore.
 
-> "Numeric literal types work the same way:"
+### In breve
 
-Traduzione: «I tipi letterali numerici funzionano allo stesso modo.»
+| | `let` | `const` |
+|---|---|---|
+| Tipo che mostra la pagina | `string` | `"Hello World"` |
+| Perché | può cambiare valore, quindi qualsiasi stringa | può rappresentare una sola stringa |
 
-> "The type `boolean` itself is actually just an alias for the union `true | false`."
+## Dalla documentazione (parole originali)
 
-Traduzione: «Il tipo `boolean` stesso è in realtà solo un alias dell'unione `true | false`.»
+Le frasi della pagina [Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types), con la traduzione sotto ognuna.
+
+### Literal Types
+
+- "In addition to the general types `string` and `number`, we can refer to specific strings and numbers in type positions."
+
+  Traduzione: «Oltre ai tipi generali `string` e `number`, possiamo indicare stringhe e numeri precisi nelle posizioni dei tipi.»
+
+- "Because `changingString` can represent any possible string, that is how TypeScript describes it in the type system"
+
+  Traduzione: «Poiché `changingString` può rappresentare qualsiasi stringa possibile, è così che TypeScript la descrive nel sistema dei tipi.»
+
+- "Because `constantString` can only represent 1 possible string, it has a literal type representation"
+
+  Traduzione: «Poiché `constantString` può rappresentare una sola stringa possibile, ha una rappresentazione di tipo letterale.»
+
+- "By themselves, literal types aren't very valuable:"
+
+  Traduzione: «Da soli, i tipi letterali non hanno molto valore:»
+
+- "But by combining literals into unions, you can express a much more useful concept - for example, functions that only accept a certain set of known values:"
+
+  Traduzione: «Ma combinando i valori letterali in unioni, puoi esprimere un concetto molto più utile, per esempio funzioni che accettano solo un certo insieme di valori noti:»
+
+### Parti della pagina che non ho provato
+
+- "Numeric literal types work the same way:"
+
+  Traduzione: «I tipi letterali numerici funzionano allo stesso modo.»
+
+- "The type `boolean` itself is actually just an alias for the union `true | false`."
+
+  Traduzione: «Il tipo `boolean` stesso è in realtà solo un alias dell'unione `true | false`.»
 
 In questa lezione non ho usato né i tipi letterali numerici né quelli booleani.
 
