@@ -5,13 +5,13 @@
 
 ## Teoria
 
+### L'idea in due righe
+
+Il tipo restituito dice che tipo di valore restituisce una funzione. Si scrive dopo l'elenco dei parametri, e di solito si può anche non scrivere, perché TypeScript lo ricava da solo.
+
 ### Dove si scrive il tipo restituito
 
 Il tipo restituito da una funzione si scrive dopo l'elenco dei parametri.
-
-> "You can also add return type annotations. Return type annotations appear after the parameter list:"
-
-Traduzione: «Puoi anche aggiungere le annotazioni del tipo restituito. Le annotazioni del tipo restituito compaiono dopo l'elenco dei parametri:»
 
 L'esempio della pagina:
 
@@ -21,29 +21,53 @@ function getFavoriteNumber(): number {
 }
 ```
 
+Qui `: number` dopo le parentesi dice che la funzione restituisce un numero.
+
 ### Di solito non serve
 
-> "Much like variable type annotations, you usually don't need a return type annotation because TypeScript will infer the function's return type based on its return statements."
-
-Traduzione: «Proprio come le annotazioni di tipo sulle variabili, di solito non serve un'annotazione del tipo restituito, perché TypeScript ricava il tipo restituito dalla funzione in base alle sue istruzioni `return`.»
-
-> "The type annotation in the above example doesn't change anything."
-
-Traduzione: «L'annotazione di tipo nell'esempio qui sopra non cambia nulla.»
+Di solito si può non scriverlo: TypeScript ricava il tipo restituito dalle istruzioni `return` della funzione, come fa per le variabili. Nell'esempio qui sopra l'annotazione non cambia nulla.
 
 ### Perché a volte si scrive lo stesso
 
-> "Some codebases will explicitly specify a return type for documentation purposes, to prevent accidental changes, or just for personal preference."
+Alcune basi di codice lo scrivono comunque, per documentazione, per evitare modifiche accidentali o per preferenza personale.
 
-Traduzione: «Alcune basi di codice specificano esplicitamente un tipo restituito per documentazione, per evitare modifiche accidentali, o solo per preferenza personale.»
+### In breve
 
-### Altre cose che dice la pagina
+| | Cosa dice la pagina |
+|---|---|
+| Dove si scrive | dopo l'elenco dei parametri |
+| Serve sempre? | no: TypeScript ricava il tipo dalle istruzioni `return` |
+| Perché a volte si scrive lo stesso | documentazione, evitare modifiche accidentali, preferenza personale |
+
+## Dalla documentazione (parole originali)
+
+Le frasi della pagina [Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types), con la traduzione sotto ognuna.
+
+### Return Type Annotations
+
+- "You can also add return type annotations. Return type annotations appear after the parameter list:"
+
+  Traduzione: «Puoi anche aggiungere le annotazioni del tipo restituito. Le annotazioni del tipo restituito compaiono dopo l'elenco dei parametri:»
+
+- "Much like variable type annotations, you usually don't need a return type annotation because TypeScript will infer the function's return type based on its return statements."
+
+  Traduzione: «Proprio come le annotazioni di tipo sulle variabili, di solito non serve un'annotazione del tipo restituito, perché TypeScript ricava il tipo restituito dalla funzione in base alle sue istruzioni `return`.»
+
+- "The type annotation in the above example doesn't change anything."
+
+  Traduzione: «L'annotazione di tipo nell'esempio qui sopra non cambia nulla.»
+
+- "Some codebases will explicitly specify a return type for documentation purposes, to prevent accidental changes, or just for personal preference."
+
+  Traduzione: «Alcune basi di codice specificano esplicitamente un tipo restituito per documentazione, per evitare modifiche accidentali, o solo per preferenza personale.»
+
+### Parti della pagina che non ho provato
 
 Subito dopo, la pagina tratta le funzioni che restituiscono una promise.
 
-> "If you want to annotate the return type of a function which returns a promise, you should use the `Promise` type:"
+- "If you want to annotate the return type of a function which returns a promise, you should use the `Promise` type:"
 
-Traduzione: «Se vuoi annotare il tipo restituito da una funzione che restituisce una promise, devi usare il tipo `Promise`:»
+  Traduzione: «Se vuoi annotare il tipo restituito da una funzione che restituisce una promise, devi usare il tipo `Promise`:»
 
 ```ts
 async function getFavoriteNumber(): Promise<number> {
