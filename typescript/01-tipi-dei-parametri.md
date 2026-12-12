@@ -5,13 +5,15 @@
 
 ## Teoria
 
-### I tipi dei parametri
+### L'idea in due righe
+
+Un'annotazione di tipo dice a TypeScript che tipo di valore ci si aspetta. Su un parametro di funzione si scrive dopo il nome, e TypeScript controlla gli argomenti a ogni chiamata.
+
+### Il tipo su un parametro
 
 Quando si dichiara una funzione si possono aggiungere le annotazioni di tipo dopo ciascun parametro, per dichiarare quali tipi di valori la funzione accetta. L'annotazione va subito dopo il nome del parametro (per esempio `name: string`). Con l'annotazione, TypeScript controlla gli argomenti passati alla funzione ogni volta che viene chiamata.
 
-> "When you declare a function, you can add type annotations after each parameter to declare what types of parameters the function accepts. Parameter type annotations go after the parameter name:"
-
-Traduzione: «Quando dichiari una funzione, puoi aggiungere annotazioni di tipo dopo ciascun parametro per dichiarare quali tipi di parametri la funzione accetta. Le annotazioni di tipo dei parametri vanno dopo il nome del parametro:»
+L'esempio della pagina:
 
 ```ts
 // Parameter type annotation
@@ -20,9 +22,7 @@ function greet(name: string) {
 }
 ```
 
-> "When a parameter has a type annotation, arguments to that function will be checked:"
-
-Traduzione: «Quando un parametro ha un'annotazione di tipo, gli argomenti di quella funzione verranno controllati:»
+Qui `name: string` dice che `name` deve essere un testo (`string`).
 
 ### Un argomento del tipo sbagliato
 
@@ -33,17 +33,46 @@ Se a un parametro con annotazione si passa un argomento di tipo non compatibile,
 greet(42);
 ```
 
-### Il flag noImplicitAny
+Nel Playground l'errore compare subito, prima di eseguire il codice.
+
+### Quando manca il tipo: noImplicitAny
 
 Quando non si specifica un tipo e TypeScript non riesce a dedurlo dal contesto, il compilatore di solito usa `any`. Il tipo `any` non viene controllato, quindi la fonte consiglia di evitare questa situazione. Il flag `noImplicitAny` segnala come errore ogni `any` implicito.
 
-> "When you don't specify a type, and TypeScript can't infer it from context, the compiler will typically default to any."
+`any` vuol dire «qualsiasi tipo»: TypeScript non controlla più il valore. Per questo la pagina consiglia di evitare gli `any` impliciti.
 
-Traduzione: «Quando non specifichi un tipo e TypeScript non può dedurlo dal contesto, il compilatore di solito utilizzerà come valore predefinito any.»
+### In breve
 
-> "Use the compiler flag noImplicitAny to flag any implicit any as an error."
+| | Cosa dice la pagina |
+|---|---|
+| Dove si scrive il tipo di un parametro | dopo il nome del parametro |
+| Argomento del tipo sbagliato | TypeScript segnala un errore |
+| Tipo non scritto e non ricavabile | di solito `any`, che non viene controllato |
+| Come segnalare gli `any` impliciti | con il flag `noImplicitAny` |
 
-Traduzione: «Usa il flag del compilatore noImplicitAny per segnalare qualsiasi any implicito come errore.»
+## Dalla documentazione (parole originali)
+
+Le frasi della pagina [Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types), con la traduzione sotto ognuna.
+
+### Functions: Parameter Type Annotations
+
+- "When you declare a function, you can add type annotations after each parameter to declare what types of parameters the function accepts. Parameter type annotations go after the parameter name:"
+
+  Traduzione: «Quando dichiari una funzione, puoi aggiungere annotazioni di tipo dopo ciascun parametro per dichiarare quali tipi di parametri la funzione accetta. Le annotazioni di tipo dei parametri vanno dopo il nome del parametro:»
+
+- "When a parameter has a type annotation, arguments to that function will be checked:"
+
+  Traduzione: «Quando un parametro ha un'annotazione di tipo, gli argomenti di quella funzione verranno controllati:»
+
+### any: noImplicitAny
+
+- "When you don't specify a type, and TypeScript can't infer it from context, the compiler will typically default to any."
+
+  Traduzione: «Quando non specifichi un tipo e TypeScript non può dedurlo dal contesto, il compilatore di solito utilizzerà come valore predefinito any.»
+
+- "Use the compiler flag noImplicitAny to flag any implicit any as an error."
+
+  Traduzione: «Usa il flag del compilatore noImplicitAny per segnalare qualsiasi any implicito come errore.»
 
 ## Il mio esercizio
 
