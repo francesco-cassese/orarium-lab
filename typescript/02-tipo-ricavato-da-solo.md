@@ -5,13 +5,15 @@
 
 ## Teoria
 
+### L'idea in due righe
+
+Quando una variabile ha un valore iniziale, TypeScript ricava il tipo dal valore e non serve scriverlo. Con `let` il tipo è quello generale (`string`), con `const` è il valore preciso (`"Hello World"`).
+
 ### Quando TypeScript ricava il tipo da solo
 
 Dove può, TypeScript ricava il tipo di una variabile dal tipo del valore con cui la inizializzi. Scrivere il tipo è opzionale. La pagina non dice quando conviene scriverlo: dice solo che nella maggior parte dei casi non serve, e che chi comincia dovrebbe usare meno annotazioni di quante pensa.
 
-> "Wherever possible, TypeScript tries to automatically infer the types in your code. For example, the type of a variable is inferred based on the type of its initializer:"
-
-Traduzione: «Ove possibile, TypeScript cerca di dedurre automaticamente i tipi nel tuo codice. Ad esempio, il tipo di una variabile viene dedotto in base al tipo del suo inizializzatore:»
+L'esempio della pagina, scritto in due modi:
 
 ```ts
 let myName: string = "Alice";
@@ -22,17 +24,11 @@ let myName: string = "Alice";
 let myName = "Alice";
 ```
 
-> "If you're starting out, try using fewer type annotations than you think - you might be surprised how few you need for TypeScript to fully understand what's going on."
-
-Traduzione: «Se stai iniziando, prova a usare meno annotazioni di tipo di quante pensi: potresti sorprenderti di quante poche ne servano affinché TypeScript capisca appieno cosa sta succedendo.»
+Le due righe fanno la stessa cosa: nella prima il tipo è scritto, nella seconda lo ricava TypeScript.
 
 ### `let` e `const` non ricavano lo stesso tipo
 
 Con `let` il tipo ricavato è quello generale (per esempio `string`). Con `const` è un tipo letterale, cioè il valore preciso (per esempio `"Hello World"`). I commenti dell'esempio della pagina lo spiegano così: la variabile `let` può rappresentare qualsiasi stringa, la `const` una stringa sola.
-
-> "Both var and let allow for changing what is held inside the variable, and const does not. This is reflected in how TypeScript creates types for literals."
-
-Traduzione: «Sia var che let consentono di modificare ciò che è contenuto all'interno della variabile, mentre const non lo consente. Questo si riflette nel modo in cui TypeScript crea i tipi per i valori letterali.»
 
 ```ts
 let changingString = "Hello World";
@@ -48,6 +44,36 @@ const constantString = "Hello World";
 constantString;
 // const constantString: "Hello World"
 ```
+
+Il tipo `"Hello World"` è un tipo letterale: vuol dire «proprio questa stringa e nessun'altra». Con `let` il valore può cambiare, quindi il tipo è `string`; con `const` il valore non può cambiare, quindi il tipo è il valore stesso.
+
+### In breve
+
+| | Cosa dice la pagina |
+|---|---|
+| Scrivere il tipo di una variabile | di solito non serve: lo ricava TypeScript |
+| Tipo ricavato con `let` | il tipo generale, per esempio `string` |
+| Tipo ricavato con `const` | un tipo letterale, per esempio `"Hello World"` |
+
+## Dalla documentazione (parole originali)
+
+Le frasi della pagina [Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types), con la traduzione sotto ognuna.
+
+### Type Annotations on Variables
+
+- "Wherever possible, TypeScript tries to automatically infer the types in your code. For example, the type of a variable is inferred based on the type of its initializer:"
+
+  Traduzione: «Ove possibile, TypeScript cerca di dedurre automaticamente i tipi nel tuo codice. Ad esempio, il tipo di una variabile viene dedotto in base al tipo del suo inizializzatore:»
+
+- "If you're starting out, try using fewer type annotations than you think - you might be surprised how few you need for TypeScript to fully understand what's going on."
+
+  Traduzione: «Se stai iniziando, prova a usare meno annotazioni di tipo di quante pensi: potresti sorprenderti di quante poche ne servano affinché TypeScript capisca appieno cosa sta succedendo.»
+
+### Literal Types
+
+- "Both var and let allow for changing what is held inside the variable, and const does not. This is reflected in how TypeScript creates types for literals."
+
+  Traduzione: «Sia var che let consentono di modificare ciò che è contenuto all'interno della variabile, mentre const non lo consente. Questo si riflette nel modo in cui TypeScript crea i tipi per i valori letterali.»
 
 ## Il mio esercizio
 
