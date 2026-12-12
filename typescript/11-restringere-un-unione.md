@@ -5,19 +5,19 @@
 
 ## Teoria
 
+### L'idea in due righe
+
+Con un valore di tipo unione TypeScript permette solo ciò che è valido per ogni membro. Per usare un metodo che esiste solo su un membro, si restringe l'unione con il codice, per esempio con `typeof`: dentro il controllo TypeScript capisce quale membro è.
+
 ### Il problema e la soluzione
 
 Nella lezione 9 un metodo che esiste solo su `string` dava errore su un valore `number | string`. La pagina indica la soluzione.
 
-> "The solution is to narrow the union with code, the same as you would in JavaScript without type annotations. Narrowing occurs when TypeScript can deduce a more specific type for a value based on the structure of the code."
-
-Traduzione: «La soluzione è restringere l'unione con il codice, come faresti in JavaScript senza annotazioni di tipo. Il restringimento avviene quando TypeScript riesce a dedurre un tipo più specifico per un valore in base alla struttura del codice.»
+La soluzione è restringere l'unione con il codice, come in JavaScript senza annotazioni di tipo. Il restringimento avviene quando TypeScript riesce a dedurre un tipo più specifico per un valore in base alla struttura del codice.
 
 ### Il controllo con typeof
 
-> "For example, TypeScript knows that only a `string` value will have a `typeof` value `"string"`:"
-
-Traduzione: «Per esempio, TypeScript sa che solo un valore `string` avrà un valore di `typeof` uguale a `"string"`:»
+TypeScript sa che solo un valore `string` avrà un `typeof` uguale a `"string"`. Esempio della pagina:
 
 ```ts
 function printId(id: number | string) {
@@ -33,15 +33,36 @@ function printId(id: number | string) {
 
 I commenti nel codice sono quelli della pagina: nel ramo `if` il tipo di `id` è `string`, nel ramo `else` è `number`.
 
-### Altre cose che dice la pagina
+### In breve
 
-> "Another example is to use a function like `Array.isArray`:"
+| | Tipo di `id` |
+|---|---|
+| Nel ramo `if` (`typeof id === "string"`) | `string` |
+| Nel ramo `else` | `number` |
 
-Traduzione: «Un altro esempio è usare una funzione come `Array.isArray`:»
+## Dalla documentazione (parole originali)
 
-> "Notice that in the `else` branch, we don't need to do anything special - if `x` wasn't a `string[]`, then it must have been a `string`."
+Le frasi della pagina [Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types), con la traduzione sotto ognuna.
 
-Traduzione: «Nota che nel ramo `else` non serve fare niente di speciale: se `x` non era un `string[]`, allora doveva essere un `string`.»
+### Working with Union Types
+
+- "The solution is to narrow the union with code, the same as you would in JavaScript without type annotations. Narrowing occurs when TypeScript can deduce a more specific type for a value based on the structure of the code."
+
+  Traduzione: «La soluzione è restringere l'unione con il codice, come faresti in JavaScript senza annotazioni di tipo. Il restringimento avviene quando TypeScript riesce a dedurre un tipo più specifico per un valore in base alla struttura del codice.»
+
+- "For example, TypeScript knows that only a `string` value will have a `typeof` value `"string"`:"
+
+  Traduzione: «Per esempio, TypeScript sa che solo un valore `string` avrà un valore di `typeof` uguale a `"string"`:»
+
+### Parti della pagina che non ho provato
+
+- "Another example is to use a function like `Array.isArray`:"
+
+  Traduzione: «Un altro esempio è usare una funzione come `Array.isArray`:»
+
+- "Notice that in the `else` branch, we don't need to do anything special - if `x` wasn't a `string[]`, then it must have been a `string`."
+
+  Traduzione: «Nota che nel ramo `else` non serve fare niente di speciale: se `x` non era un `string[]`, allora doveva essere un `string`.»
 
 In questa lezione non ho usato `Array.isArray`.
 
