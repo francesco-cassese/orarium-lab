@@ -44,3 +44,4 @@ Esercizi su TypeScript, dal più semplice all'avanzato.
 - [x] [15 - I generics](15-generics.md)
 - [x] [16 - Le props e useState di React](16-props-e-usestate.md)
 - [x] [17 - Le asserzioni di tipo](17-asserzioni-di-tipo.md)
+- [x] [18 - Il tipo unknown](18-il-tipo-unknown.md)
