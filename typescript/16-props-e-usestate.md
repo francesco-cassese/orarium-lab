@@ -5,49 +5,31 @@
 
 ## Teoria
 
+### L'idea in due righe
+
+Un componente React riceve dei valori da fuori, le **props**, e può tenere dei valori suoi che cambiano, lo **stato**. TypeScript può controllare i tipi di entrambi mentre si scrive il codice, senza far partire l'app.
+
 ### Cosa serve per cominciare
 
-Prima di scrivere codice servono i tipi di React. TypeScript non li ha dentro: sono un pacchetto a parte, e la pagina dice come installarlo.
+- I tipi di React non sono dentro TypeScript: stanno nel pacchetto `@types/react`. Sono le definizioni di tipo di React, cioè dicono a TypeScript quali funzioni ha React e che valori accettano.
+- Un file che contiene JSX deve finire in `.tsx`, non in `.ts`. JSX è il codice che sembra HTML dentro JavaScript, come `<li>{name}</li>`.
+- Nel `tsconfig.json`, il file con le impostazioni di TypeScript, l'opzione `jsx` deve avere un valore valido, e `lib` deve includere `dom` (se `lib` non c'è, `dom` è già incluso).
 
-> "To install the latest version of React’s type definitions:"
-
-Traduzione: «Per installare l'ultima versione delle definizioni di tipo di React:»
+Il comando della pagina per installare i tipi:
 
 ```
-npm install --save-dev @types/react @types/react-dom
+pnpm install --save-dev @types/react @types/react-dom
 ```
 
-In parole semplici: `@types/react` è l'elenco che dice a TypeScript com'è fatto React (che funzioni ha, che valori accettano). Senza, TypeScript non sa niente di React e non può controllare il codice.
+### Props = i valori che si passano al componente
 
-Poi la pagina indica due opzioni del `tsconfig.json`, il file con le impostazioni di TypeScript:
+Le props sono i valori che si scrivono nel tag, come `title="I'm a button"` in `<MyButton title="I'm a button" />`. Il componente li riceve e TypeScript permette di dire che tipo deve avere ognuno.
 
-> "dom must be included in lib (Note: If no lib option is specified, dom is included by default)."
+**Analogia (mia, non della documentazione): i parametri di una funzione.**
+Quando si chiama una funzione si passano dei valori, e si può dare un tipo a ogni parametro. Con le props è lo stesso: ogni prop ha il suo tipo e TypeScript controlla il valore che si passa.
+Dove l'analogia si ferma: le props non si passano tra parentesi, ma come attributi del tag (`title="…"`).
 
-Traduzione: «dom deve essere incluso in lib (nota: se non è indicata nessuna opzione lib, dom è incluso per impostazione predefinita).»
-
-> "jsx must be set to one of the valid options. preserve should suffice for most applications. If you’re publishing a library, consult the jsx documentation on what value to choose."
-
-Traduzione: «jsx deve essere impostata a una delle opzioni valide. preserve dovrebbe bastare per la maggior parte delle applicazioni. Se pubblichi una libreria, consulta la documentazione di jsx per scegliere il valore.»
-
-In parole semplici: `lib` è l'elenco dei tipi di base che TypeScript conosce, e `dom` è quello legato alla pagina web. `jsx` dice a TypeScript che nei file c'è JSX, cioè il codice che sembra HTML dentro JavaScript, come `<li>{name}</li>`. Nella pagina c'è scritto che di solito basta `preserve`.
-
-### I file con JSX
-
-> "Every file containing JSX must use the .tsx file extension. This is a TypeScript-specific extension that tells TypeScript that this file contains JSX."
-
-Traduzione: «Ogni file che contiene JSX deve usare l'estensione .tsx. È un'estensione specifica di TypeScript che dice a TypeScript che quel file contiene JSX.»
-
-In parole semplici: un file normale di TypeScript finisce in `.ts`, ma se dentro ci sono tag come `<li>` il nome deve finire in `.tsx`.
-
-### I tipi delle props
-
-Le props sono i valori che passo a un componente, come `title="I'm a button"` in `<MyButton title="I'm a button" />`. La pagina dice che in TypeScript posso scrivere che tipo deve avere ognuna.
-
-> "Writing TypeScript with React is very similar to writing JavaScript with React. The key difference when working with a component is that you can provide types for your component’s props. These types can be used for correctness checking and providing inline documentation in editors."
-
-Traduzione: «Scrivere TypeScript con React è molto simile a scrivere JavaScript con React. La differenza principale, quando si lavora con un componente, è che si possono dare dei tipi alle props del componente. Questi tipi servono a controllare la correttezza e a fornire documentazione direttamente negli editor.»
-
-L'esempio della pagina riprende il componente `MyButton` e scrive il tipo di `title` nella riga, subito dopo il nome tra le graffe:
+Il primo modo, quello più semplice, scrive il tipo nella riga (esempio della pagina):
 
 ```tsx
 function MyButton({ title }: { title: string }) {
@@ -66,13 +48,9 @@ export default function MyApp() {
 }
 ```
 
-In parole semplici: `{ title }` prende il valore della prop, e dopo i due punti `{ title: string }` dice che `title` deve essere un testo. Se in `<MyButton title="…" />` metto un numero, TypeScript segnala l'errore prima ancora che l'app parta.
+`{ title }` prende il valore della prop. Dopo i due punti, `{ title: string }` dice che `title` deve essere un testo. Se si passa un numero, TypeScript segnala l'errore prima di far partire l'app.
 
-> "This inline syntax is the simplest way to provide types for a component, though once you start to have a few fields to describe it can become unwieldy. Instead, you can use an interface or type to describe the component’s props:"
-
-Traduzione: «Questa sintassi nella riga è il modo più semplice per dare dei tipi a un componente, ma quando i campi da descrivere diventano alcuni può diventare scomoda. In alternativa puoi usare un'interface o un type per descrivere le props del componente:»
-
-Lo stesso esempio con un'`interface`, dove la pagina aggiunge un secondo campo, `disabled`:
+Quando i campi diventano alcuni, la pagina propone di dare un nome all'elenco con un'`interface` o con un `type`. Nell'esempio della pagina l'elenco si chiama `MyButtonProps`, ha un campo in più, `disabled`, e sopra ogni campo c'è un commento con `/** … */`:
 
 ```tsx
 interface MyButtonProps {
@@ -98,37 +76,29 @@ export default function MyApp() {
 }
 ```
 
-In parole semplici: invece di scrivere i tipi nella riga li metto in un elenco con un nome, `MyButtonProps`, e poi scrivo solo quel nome dopo i due punti. Ogni riga dell'elenco è un campo con il suo tipo. I commenti che iniziano con `/**` servono per l'editor, che li mostra come spiegazione del campo.
+Qui, invece di scrivere i tipi nella riga, si scrive solo il nome `MyButtonProps` dopo i due punti. Ogni riga dell'elenco è un campo con il suo tipo.
 
-### useState
+### useState = un valore che il componente ricorda
 
-`useState` è una funzione di React che tiene un valore dentro il componente (lo stato) e dà anche la funzione per cambiarlo. Nell'esempio della pagina `enabled` è il valore e `setEnabled` è la funzione per cambiarlo.
+`useState` è una funzione di React, che la pagina chiama «Hook». Tiene un valore dentro il componente, lo stato, e dà anche la funzione per cambiarlo. In `const [enabled, setEnabled] = useState(false)`, `enabled` è il valore, `setEnabled` è la funzione per cambiarlo e `false` è il valore di partenza.
 
-> "The useState Hook will re-use the value passed in as the initial state to determine what the type of the value should be."
+Per dare un tipo allo stato ci sono due modi.
 
-Traduzione: «L'Hook useState riusa il valore passato come stato iniziale per stabilire quale deve essere il tipo del valore.»
+**Primo modo: lasciar fare a TypeScript.** Guarda il valore di partenza, `false`, e ricava da solo che lo stato è un `boolean` («ricavare il tipo» vuol dire questo). Esempio della pagina:
 
 ```ts
 // Infer the type as "boolean"
 const [enabled, setEnabled] = useState(false);
 ```
 
-In parole semplici: non devo scrivere niente, TypeScript guarda il valore iniziale, `false`, e capisce da solo che lo stato è un `boolean`. «Ricavare il tipo» vuol dire proprio questo.
-
-> "This will assign the type of boolean to enabled, and setEnabled will be a function accepting either a boolean argument, or a function that returns a boolean. If you want to explicitly provide a type for the state, you can do so by providing a type argument to the useState call:"
-
-Traduzione: «Questo assegna il tipo boolean a enabled, e setEnabled sarà una funzione che accetta un argomento boolean oppure una funzione che restituisce un boolean. Se vuoi indicare esplicitamente un tipo per lo stato, puoi farlo passando un argomento di tipo alla chiamata di useState:»
+**Secondo modo: scrivere il tipo.** Si scrive tra `<` e `>`, come i generics della lezione 15. Esempio della pagina:
 
 ```ts
 // Explicitly set the type to "boolean"
 const [enabled, setEnabled] = useState<boolean>(false);
 ```
 
-In parole semplici: lo stesso risultato, ma il tipo lo scrivo io tra `<` e `>`, come i generics della lezione 15.
-
-> "This isn’t very useful in this case, but a common case where you may want to provide a type is when you have a union type. For example, status here can be one of a few different strings:"
-
-Traduzione: «In questo caso non è molto utile, ma un caso comune in cui si può voler indicare un tipo è quando si ha un tipo unione. Per esempio, qui status può essere una tra poche stringhe diverse:»
+Per `boolean` non cambia niente. Il secondo modo è utile, dice la pagina, quando lo stato è un tipo unione, come questo `Status` fatto di quattro valori precisi (lezioni 9 e 10):
 
 ```ts
 type Status = "idle" | "loading" | "success" | "error";
@@ -136,37 +106,76 @@ type Status = "idle" | "loading" | "success" | "error";
 const [status, setStatus] = useState<Status>("idle");
 ```
 
-In parole semplici: `Status` è un tipo unione (lezione 9) fatto di quattro valori precisi (lezione 10). Scrivendo `useState<Status>`, `status` può valere solo uno di quei quattro, e anche `setStatus` accetta solo quelli.
+Con `useState<Status>` lo stato può valere solo uno di quei quattro valori.
 
-### Dove controllare i tipi
+### Dove si vedono gli errori
 
-> "These sandboxes can handle TypeScript code, but they do not run the type-checker. This means you can amend the TypeScript sandboxes to learn, but you won’t get any type errors or warnings. To get type-checking, you can use the TypeScript Playground or use a more fully-featured online sandbox."
+I piccoli editor online dentro la pagina di React fanno girare il codice ma non controllano i tipi, quindi non mostrano errori di tipo. Serve un posto che controlla i tipi: la pagina cita il TypeScript Playground. Nell'esercizio ho usato `tsc` e VS Code.
 
-Traduzione: «Questi sandbox sanno gestire codice TypeScript, ma non eseguono il controllo dei tipi. Quindi puoi modificare i sandbox TypeScript per imparare, ma non avrai errori o avvisi di tipo. Per avere il controllo dei tipi puoi usare il TypeScript Playground o un sandbox online più completo.»
+### In breve
 
-In parole semplici: i piccoli editor online dentro la pagina fanno girare il codice ma non mostrano gli errori di tipo. Per vederli serve un posto che controlla i tipi, per esempio il TypeScript Playground, oppure `tsc` e l'editor sul mio computer.
+| | Props | useState |
+|---|---|---|
+| Cos'è | i valori che si passano al componente | il valore che il componente ricorda e può cambiare |
+| Come si dà il tipo | dopo i due punti, nella riga o con un'`interface` | lo ricava TypeScript dal valore di partenza, oppure si scrive tra `<` e `>` |
+| Cosa succede se sbaglio | errore sulla prop (passi 3 e 4 dell'esercizio) | errore sulla funzione che cambia lo stato, come `setStatus` (passo 5) |
 
-### Altre cose che dice la pagina
+## Dalla documentazione (parole originali)
 
-La pagina continua con parti che non ho provato. Le riporto solo per sapere che esistono. Sui riduttori dice:
+Le frasi della pagina [Using TypeScript](https://react.dev/learn/typescript), con la traduzione sotto ognuna.
 
-> "The useReducer Hook is a more complex Hook that takes a reducer function and an initial state. The types for the reducer function are inferred from the initial state."
+### Adding TypeScript to an existing React project
 
-Traduzione: «L'Hook useReducer è un Hook più complesso, che prende una funzione riduttore e uno stato iniziale. I tipi della funzione riduttore sono ricavati dallo stato iniziale.»
+- "To install the latest version of React’s type definitions:"
 
-Sugli eventi del DOM:
+  Traduzione: «Per installare l'ultima versione delle definizioni di tipo di React:»
+- "dom must be included in lib (Note: If no lib option is specified, dom is included by default)."
 
-> "When working with DOM events in React, the type of the event can often be inferred from the event handler. However, when you want to extract a function to be passed to an event handler, you will need to explicitly set the type of the event."
+  Traduzione: «dom deve essere incluso in lib (nota: se non è indicata nessuna opzione lib, dom è incluso per impostazione predefinita).»
+- "jsx must be set to one of the valid options. preserve should suffice for most applications. If you’re publishing a library, consult the jsx documentation on what value to choose."
 
-Traduzione: «Quando si lavora con gli eventi del DOM in React, il tipo dell'evento spesso si può ricavare dal gestore dell'evento. Quando però si vuole estrarre una funzione da passare a un gestore, bisogna indicare esplicitamente il tipo dell'evento.»
+  Traduzione: «jsx deve essere impostata a una delle opzioni valide. preserve dovrebbe bastare per la maggior parte delle applicazioni. Se pubblichi una libreria, consulta la documentazione di jsx per scegliere il valore.»
 
-Sui figli di un componente:
+### TypeScript with React Components
 
-> "There are two common paths to describing the children of a component. The first is to use the React.ReactNode type, which is a union of all the possible types that can be passed as children in JSX:"
+- "Every file containing JSX must use the .tsx file extension. This is a TypeScript-specific extension that tells TypeScript that this file contains JSX."
 
-Traduzione: «Ci sono due strade comuni per descrivere i figli di un componente. La prima è usare il tipo React.ReactNode, che è un'unione di tutti i tipi possibili che si possono passare come figli in JSX:»
+  Traduzione: «Ogni file che contiene JSX deve usare l'estensione .tsx. È un'estensione specifica di TypeScript che dice a TypeScript che quel file contiene JSX.»
+- "Writing TypeScript with React is very similar to writing JavaScript with React. The key difference when working with a component is that you can provide types for your component’s props. These types can be used for correctness checking and providing inline documentation in editors."
 
-## Il mio esercizio
+  Traduzione: «Scrivere TypeScript con React è molto simile a scrivere JavaScript con React. La differenza principale, quando si lavora con un componente, è che si possono dare dei tipi alle props del componente. Questi tipi servono a controllare la correttezza e a fornire documentazione direttamente negli editor.»
+- "This inline syntax is the simplest way to provide types for a component, though once you start to have a few fields to describe it can become unwieldy. Instead, you can use an interface or type to describe the component’s props:"
+
+  Traduzione: «Questa sintassi nella riga è il modo più semplice per dare dei tipi a un componente, ma quando i campi da descrivere diventano alcuni può diventare scomoda. In alternativa puoi usare un'interface o un type per descrivere le props del componente:»
+- "These sandboxes can handle TypeScript code, but they do not run the type-checker. This means you can amend the TypeScript sandboxes to learn, but you won’t get any type errors or warnings. To get type-checking, you can use the TypeScript Playground or use a more fully-featured online sandbox."
+
+  Traduzione: «Questi sandbox sanno gestire codice TypeScript, ma non eseguono il controllo dei tipi. Quindi puoi modificare i sandbox TypeScript per imparare, ma non avrai errori o avvisi di tipo. Per avere il controllo dei tipi puoi usare il TypeScript Playground o un sandbox online più completo.»
+
+### Example Hooks: useState
+
+- "The useState Hook will re-use the value passed in as the initial state to determine what the type of the value should be."
+
+  Traduzione: «L'Hook useState riusa il valore passato come stato iniziale per stabilire quale deve essere il tipo del valore.»
+- "This will assign the type of boolean to enabled, and setEnabled will be a function accepting either a boolean argument, or a function that returns a boolean. If you want to explicitly provide a type for the state, you can do so by providing a type argument to the useState call:"
+
+  Traduzione: «Questo assegna il tipo boolean a enabled, e setEnabled sarà una funzione che accetta un argomento boolean oppure una funzione che restituisce un boolean. Se vuoi indicare esplicitamente un tipo per lo stato, puoi farlo passando un argomento di tipo alla chiamata di useState:»
+- "This isn’t very useful in this case, but a common case where you may want to provide a type is when you have a union type. For example, status here can be one of a few different strings:"
+
+  Traduzione: «In questo caso non è molto utile, ma un caso comune in cui si può voler indicare un tipo è quando si ha un tipo unione. Per esempio, qui status può essere una tra poche stringhe diverse:»
+
+### Parti della pagina che non ho provato
+
+Le riporto solo per sapere che esistono.
+
+- useReducer: "The useReducer Hook is a more complex Hook that takes a reducer function and an initial state. The types for the reducer function are inferred from the initial state."
+
+  Traduzione: «L'Hook useReducer è un Hook più complesso, che prende una funzione riduttore e uno stato iniziale. I tipi della funzione riduttore sono ricavati dallo stato iniziale.»
+- DOM Events: "When working with DOM events in React, the type of the event can often be inferred from the event handler. However, when you want to extract a function to be passed to an event handler, you will need to explicitly set the type of the event."
+
+  Traduzione: «Quando si lavora con gli eventi del DOM in React, il tipo dell'evento spesso si può ricavare dal gestore dell'evento. Quando però si vuole estrarre una funzione da passare a un gestore, bisogna indicare esplicitamente il tipo dell'evento.»
+- Children: "There are two common paths to describing the children of a component. The first is to use the React.ReactNode type, which is a union of all the possible types that can be passed as children in JSX:"
+
+  Traduzione: «Ci sono due strade comuni per descrivere i figli di un componente. La prima è usare il tipo React.ReactNode, che è un'unione di tutti i tipi possibili che si possono passare come figli in JSX:»## Il mio esercizio
 
 Ho fatto l'esercizio in una cartella di prova, `prova-react`, fuori da Orarium e da questo repository, con TypeScript 7.0.2 da riga di comando. I risultati dei comandi sono testo copiato, senza il percorso della cartella. Ho scritto i file con VS Code, che mostra gli errori in rosso con i messaggi in italiano, mentre `tsc` li scrive in inglese.
 
