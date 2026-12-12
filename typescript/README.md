@@ -17,6 +17,7 @@ Esercizi su TypeScript, dal più semplice all'avanzato.
 - Cosa fa l'opzione `strict` nel tsconfig.
 - Come si migra un piccolo file da JavaScript a TypeScript.
 - Cosa sono i generics e come si scrive una funzione con una variabile di tipo.
+- Come si tipano le props di un componente React e `useState`.
 
 ## Perché mi serve
 
