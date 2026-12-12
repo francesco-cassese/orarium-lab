@@ -5,25 +5,23 @@
 
 ## Teoria
 
+### L'idea in due righe
+
+Un tipo oggetto descrive la forma di un oggetto: quali proprietà ha e di che tipo è ciascuna.
+
 ### Il tipo oggetto
 
 Un tipo oggetto si definisce elencando le proprietà dell'oggetto e il tipo di ciascuna. Si può usare per annotare un parametro di funzione.
 
-> "To define an object type, we simply list its properties and their types."
-
-Traduzione: «Per definire un tipo oggetto, elenchiamo semplicemente le sue proprietà e i loro tipi.»
+Per esempio `{ x: number; y: number }` descrive un oggetto con due proprietà numeriche, `x` e `y`.
 
 ### Come si separano le proprietà
 
-> "You can use , or ; to separate the properties, and the last separator is optional either way."
-
-Traduzione: «Puoi usare , oppure ; per separare le proprietà, e l'ultimo separatore è facoltativo in entrambi i casi.»
+Tra una proprietà e l'altra si può usare la virgola oppure il punto e virgola. L'ultimo separatore si può anche non scrivere.
 
 ### L'esempio della pagina
 
-> "For example, here's a function that takes a point-like object:"
-
-Traduzione: «Ad esempio, ecco una funzione che accetta un oggetto simile a un punto:»
+La funzione della pagina accetta un oggetto con due proprietà numeriche, `x` e `y`:
 
 ```ts
 // The parameter's type annotation is an object type
@@ -33,6 +31,34 @@ function printCoord(pt: { x: number; y: number }) {
 }
 printCoord({ x: 3, y: 7 });
 ```
+
+Chiamarla con `{ x: 3, y: 7 }` va bene. Se all'oggetto passato manca una delle proprietà, TypeScript segnala un errore (si vede nell'esercizio).
+
+### In breve
+
+| | Cosa dice la pagina |
+|---|---|
+| Cosa descrive un tipo oggetto | le proprietà di un oggetto e il tipo di ciascuna |
+| Come si separano le proprietà | con `,` oppure con `;` |
+| L'ultimo separatore | facoltativo |
+
+## Dalla documentazione (parole originali)
+
+Le frasi della pagina [Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types), con la traduzione sotto ognuna.
+
+### Object Types
+
+- "To define an object type, we simply list its properties and their types."
+
+  Traduzione: «Per definire un tipo oggetto, elenchiamo semplicemente le sue proprietà e i loro tipi.»
+
+- "You can use , or ; to separate the properties, and the last separator is optional either way."
+
+  Traduzione: «Puoi usare , oppure ; per separare le proprietà, e l'ultimo separatore è facoltativo in entrambi i casi.»
+
+- "For example, here's a function that takes a point-like object:"
+
+  Traduzione: «Ad esempio, ecco una funzione che accetta un oggetto simile a un punto:»
 
 ## Il mio esercizio
 

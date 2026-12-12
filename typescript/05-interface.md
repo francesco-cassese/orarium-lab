@@ -5,11 +5,13 @@
 
 ## Teoria
 
+### L'idea in due righe
+
+`interface` è un altro modo per dare un nome a un tipo oggetto. La differenza con `type` è che un'interfaccia si può riaprire per aggiungere campi, un `type` no.
+
 ### Un altro modo per dare un nome a un tipo oggetto
 
-> "An interface declaration is another way to name an object type:"
-
-Traduzione: «Una dichiarazione di interfaccia è un altro modo per dare un nome a un tipo oggetto:»
+Si scrive con la parola `interface`, il nome e le proprietà tra parentesi graffe, senza il segno `=`:
 
 ```ts
 interface Point {
@@ -27,9 +29,7 @@ printCoord({ x: 100, y: 100 });
 
 ### Type e interface: somiglianze e differenza
 
-> "Type aliases and interfaces are very similar, and in many cases you can choose between them freely. Almost all features of an interface are available in type, the key distinction is that a type cannot be re-opened to add new properties vs an interface which is always extendable."
-
-Traduzione: «I type alias e le interfacce sono molto simili e in molti casi puoi scegliere liberamente tra i due. Quasi tutte le funzionalità di un'interfaccia sono disponibili in type; la distinzione fondamentale è che un type non può essere riaperto per aggiungere nuove proprietà, mentre un'interfaccia è sempre estendibile.»
+Sono molto simili: quasi tutto quello che fa un'interfaccia lo fa anche un `type`. La differenza principale è che un `type` non si può riaprire per aggiungere proprietà, mentre un'interfaccia sì.
 
 ### Aggiungere campi a un interface, non a un type
 
@@ -58,11 +58,39 @@ type Window = {
 // Error: Duplicate identifier 'Window'.
 ```
 
+Con `interface` due dichiarazioni con lo stesso nome si uniscono in un tipo solo. Con `type` la seconda dichiarazione dà l'errore `Duplicate identifier 'Window'.`
+
 ### Come scegliere
 
-> "For the most part, you can choose based on personal preference, and TypeScript will tell you if it needs something to be the other kind of declaration. If you would like a heuristic, use interface until you need to use features from type."
+Per la maggior parte dei casi si può scegliere per preferenza personale. Come regola pratica la pagina suggerisce di usare `interface` finché non servono funzionalità di `type`.
 
-Traduzione: «Per la maggior parte dei casi, puoi scegliere in base alle preferenze personali, e TypeScript ti dirà se ha bisogno che qualcosa sia l'altro tipo di dichiarazione. Se vuoi un'euristica, usa interface finché non hai bisogno di funzionalità di type.»
+### In breve
+
+| | Cosa dice la pagina |
+|---|---|
+| Come si scrive | `interface Nome { … }`, senza `=` |
+| Aggiungere campi dopo | si può con `interface`, non con `type` |
+| Come scegliere | `interface` finché non servono funzionalità di `type` |
+
+## Dalla documentazione (parole originali)
+
+Le frasi della pagina [Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types), con la traduzione sotto ognuna.
+
+### Interfaces
+
+- "An interface declaration is another way to name an object type:"
+
+  Traduzione: «Una dichiarazione di interfaccia è un altro modo per dare un nome a un tipo oggetto:»
+
+### Differences Between Type Aliases and Interfaces
+
+- "Type aliases and interfaces are very similar, and in many cases you can choose between them freely. Almost all features of an interface are available in type, the key distinction is that a type cannot be re-opened to add new properties vs an interface which is always extendable."
+
+  Traduzione: «I type alias e le interfacce sono molto simili e in molti casi puoi scegliere liberamente tra i due. Quasi tutte le funzionalità di un'interfaccia sono disponibili in type; la distinzione fondamentale è che un type non può essere riaperto per aggiungere nuove proprietà, mentre un'interfaccia è sempre estendibile.»
+
+- "For the most part, you can choose based on personal preference, and TypeScript will tell you if it needs something to be the other kind of declaration. If you would like a heuristic, use interface until you need to use features from type."
+
+  Traduzione: «Per la maggior parte dei casi, puoi scegliere in base alle preferenze personali, e TypeScript ti dirà se ha bisogno che qualcosa sia l'altro tipo di dichiarazione. Se vuoi un'euristica, usa interface finché non hai bisogno di funzionalità di type.»
 
 ## Il mio esercizio
 

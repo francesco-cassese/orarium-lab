@@ -5,27 +5,52 @@
 
 ## Teoria
 
+### L'idea in due righe
+
+Il tipo di un array si scrive con il tipo degli elementi seguito da `[]`: `number[]` è un array di numeri.
+
 ### Come si scrive il tipo di un array
 
 Il tipo di un array si scrive con il tipo degli elementi seguito da `[]`. La pagina non ha blocchi di codice in questa sezione, solo esempi nel testo.
 
-> "To specify the type of an array like `[1, 2, 3]`, you can use the syntax `number[]`; this syntax works for any type (e.g. `string[]` is an array of strings, and so on)."
-
-Traduzione: «Per specificare il tipo di un array come `[1, 2, 3]`, puoi usare la sintassi `number[]`; questa sintassi funziona per qualsiasi tipo (per esempio `string[]` è un array di stringhe, e così via).»
+`number[]` è un array di numeri, `string[]` un array di testi, e così via per qualsiasi tipo. Se un array contiene solo numeri, TypeScript ricava da solo `number[]`.
 
 ### Altre cose che dice la pagina
 
-> "You may also see this written as `Array<number>`, which means the same thing."
+`Array<number>` si legge allo stesso modo di `number[]`. `[number]` invece è un'altra cosa: è una tupla, e la pagina ne parla in un'altra sezione.
 
-Traduzione: «Potresti anche trovarlo scritto come `Array<number>`, che significa la stessa cosa.»
+### In breve
 
-> "We'll learn more about the syntax `T<U>` when we cover generics."
+| | Cosa dice la pagina |
+|---|---|
+| Array di numeri | `number[]` |
+| Array di testi | `string[]` |
+| `Array<number>` | significa la stessa cosa di `number[]` |
+| `[number]` | è un'altra cosa: una tupla |
 
-Traduzione: «Impareremo di più sulla sintassi `T<U>` quando tratteremo i generics.»
+## Dalla documentazione (parole originali)
 
-> "Note that `[number]` is a different thing; refer to the section on Tuples."
+Le frasi della pagina [Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types), con la traduzione sotto ognuna.
 
-Traduzione: «Nota che `[number]` è una cosa diversa; vedi la sezione sulle Tuple.»
+### Arrays
+
+- "To specify the type of an array like `[1, 2, 3]`, you can use the syntax `number[]`; this syntax works for any type (e.g. `string[]` is an array of strings, and so on)."
+
+  Traduzione: «Per specificare il tipo di un array come `[1, 2, 3]`, puoi usare la sintassi `number[]`; questa sintassi funziona per qualsiasi tipo (per esempio `string[]` è un array di stringhe, e così via).»
+
+### Parti della pagina che non ho provato
+
+- "You may also see this written as `Array<number>`, which means the same thing."
+
+  Traduzione: «Potresti anche trovarlo scritto come `Array<number>`, che significa la stessa cosa.»
+
+- "We'll learn more about the syntax `T<U>` when we cover generics."
+
+  Traduzione: «Impareremo di più sulla sintassi `T<U>` quando tratteremo i generics.»
+
+- "Note that `[number]` is a different thing; refer to the section on Tuples."
+
+  Traduzione: «Nota che `[number]` è una cosa diversa; vedi la sezione sulle Tuple.»
 
 In questa lezione non ho usato né `Array<number>` né `[number]`.
 
